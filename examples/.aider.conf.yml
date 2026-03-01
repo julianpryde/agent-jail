@@ -1,0 +1,45 @@
+# Example Aider Configuration for Agent Jail
+# Place this in the isolated workspace as .aider.conf.yml
+
+# Auto-accept changes and allow working in dirty git repos
+auto-commits: true
+dirty-commits: true
+
+# Test command to run after each change
+test-cmd:
+  - bash
+  - scripts/run_tests_safely.sh
+
+# Automatically run tests after changes
+auto-test: true
+
+# Git settings
+git: true
+gitignore: true
+
+# Model settings (uncomment and adjust based on your API)
+# model: gpt-4
+# model: gpt-4-turbo
+# model: claude-3-opus-20240229
+
+# Edit format (options: diff, whole, udiff)
+# edit-format: diff
+
+# Limit context size (tokens)
+map-tokens: "2048"
+
+# Output settings
+no-pretty: false
+show-diffs: true
+
+# Safety settings - don't watch files continuously
+watch: false
+
+# Additional options for safety
+# read-only: false  # Set to true to prevent aider from making changes
+# yes: false        # Set to true to auto-accept all prompts (USE WITH CAUTION)
+
+# To restrict aider to specific files, pass them as arguments:
+# aider scripts/ pxe_boot_config/ router_config/
+#
+# Or in chat mode, use: /add scripts/ pxe_boot_config/
